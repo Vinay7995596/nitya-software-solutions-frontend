@@ -1,4 +1,5 @@
 export function Status({ value }: { value: string }) {
-  const className = `status ${value.toLowerCase().replace(' ', '-')}`;
-  return <b className={className}>{value}</b>;
+  const v = (value ?? '').toString();
+  const className = `status ${v.toLowerCase().replace(/\s+/g, '-')}`;
+  return <b className={className}>{v || 'Active'}</b>;
 }

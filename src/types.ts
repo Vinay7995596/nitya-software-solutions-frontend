@@ -7,7 +7,7 @@ export type Employee = {
   name: string;
   email: string;
   department: string;
-  title: string;
+  designation: string;
   status: string;
 };
 

@@ -17,12 +17,11 @@ export function Employees({ state, onAddEmployee, onDeleteEmployee }: EmployeesP
   const [query, setQuery] = useState('');
   const { employees, updateEmployee } = useAppStore();
 
+  // Fetch from API when navigating to this page
   useEffect(() => {
-    if (employees.length === 0) {
-      getEmployees().then((data) => {
-        if (data?.length) updateEmployee(data as any);
-      }).catch(console.error);
-    }
+    getEmployees().then((data) => {
+      if (data?.length) updateEmployee(data as any);
+    }).catch(console.error);
   }, []);
 
   const filtered = employees.filter(

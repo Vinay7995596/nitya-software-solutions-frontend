@@ -87,9 +87,8 @@ export default function App() {
     email: string;
     role: Role;
     department: string;
+    designation: string;
   }) => {
-    const emp = employees[0];
-
     setUser(
       role === 'Admin'
         ? {
@@ -101,9 +100,9 @@ export default function App() {
             name: apiUser.name,
             email: apiUser.email,
             role: 'Employee',
-            id: emp.id,
+            id: apiUser.id,
             department: apiUser.department,
-            title: emp.title,
+            designation: apiUser.designation ?? '',
           }
     );
 
@@ -291,7 +290,7 @@ export default function App() {
               <b>{user.name}</b>
               <small>{user.role}</small>
             </span>
-            <button onClick={() => setUser(null)} title="Logout" disabled={user.role !== 'Employee'}>
+            <button onClick={() => setUser(null)} title="Logout">
               <LogOut size={17} />
             </button>
           </div>

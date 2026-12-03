@@ -34,7 +34,7 @@ export function EmployeeTable({ rows, onDelete }: EmployeeTableProps) {
                 </div>
               </td>
               <td>{e.department}</td>
-              <td>{e.title}</td>
+              <td>{e.designation}</td>
               <td><Status value={e.status} /></td>
               {onDelete && (
                 <td>
