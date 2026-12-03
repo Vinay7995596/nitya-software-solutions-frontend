@@ -30,10 +30,14 @@ export type AttendanceRecord = {
 };
 
 export type AppState = {
-  setProfileError(arg0: any): unknown;
-  setProfileData(data: Profile): unknown;
   user: any;
   employees: Employee[];
   leaves: Leave[];
   records: Record<string, AttendanceRecord>;
+  profileLoading?: boolean;
+  profileData?: any;
+  profileError?: string | null;
+  setProfileError?: (msg: string | null) => void;
+  setProfileData?: (data: any) => void;
+  setProfileLoading?: (v: boolean) => void;
 };

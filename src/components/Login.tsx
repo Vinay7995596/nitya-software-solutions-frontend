@@ -58,8 +58,9 @@ export function Login({ onLogin }: LoginProps) {
       // Normalise role from backend shape
       const backendRole = ((body.user as any)?.role ?? '').toString();
       let frontendRole: Role;
-      if (backendRole.toUpperCase() === 'ADMIN') frontendRole = 'Admin';
-      else if (backendRole.toUpperCase() === 'EMPLOYEE') frontendRole = 'Employee';
+      const roleUpper = backendRole.toUpperCase();
+      if (roleUpper === 'ADMIN' || roleUpper === 'HR') frontendRole = 'Admin';
+      else if (roleUpper === 'EMPLOYEE') frontendRole = 'Employee';
       else {
         setError('Unauthorized user role.');
         return;

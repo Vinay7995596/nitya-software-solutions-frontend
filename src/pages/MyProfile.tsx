@@ -9,7 +9,7 @@ interface MyProfileProps {
 }
 
 export function MyProfile({ state }: MyProfileProps) {
-  const { user, profileLoading, profileData, profileError } = state;
+  const { user, profileLoading = false, profileData = null, profileError = null } = state;
   if (!user) return null;
 
   const initials = user.name.split(' ').map((n: string) => n[0]).join('');
@@ -41,13 +41,12 @@ export function MyProfile({ state }: MyProfileProps) {
       )}
       {!profileLoading && !profileError && !display && (
         <button className="primary" onClick={async () => {
+          if (!state.setProfileData) return;
           try {
             const data: Profile = await getProfile();
             state.setProfileData(data);
-           
-            
           } catch (err: any) {
-            state.setProfileError(err?.message || 'Could not load profile.');
+            state.setProfileError?.(err?.message || 'Could not load profile.');
           }
         }}>
           Refresh profile

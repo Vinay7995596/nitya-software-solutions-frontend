@@ -11,7 +11,7 @@ import { API_CONFIG } from './services/config';
 import { createEmployee } from './services/employees';
 import { checkIn as apiCheckIn, checkOut as apiCheckOut } from './services/attendance';
 import { createHoliday, getHolidays } from './services/holidays';
-import { createLeave, updateLeave } from './services/leaves';
+import { createLeave, updateLeave, getLeaves } from './services/leaves';
 import { loadProfile } from './services/profile';
 import type { Role, Employee, Leave } from './types';
 import { Icons, Login, EmployeeModal, LeaveModal, Toast } from './components';
@@ -58,6 +58,7 @@ export default function App() {
   const [mobile, setMobile] = useState(false);
   const [toast, setToast] = useState('');
   const [modal, setModal] = useState<'employee' | 'leave' | ''>('');
+  const [fetchMyLeaves, setFetchMyLeaves] = useState(false);
 
   // Toast auto-dismiss
   useEffect(() => {
@@ -65,6 +66,16 @@ export default function App() {
     const t = setTimeout(() => setToast(''), 2600);
     return () => clearTimeout(t);
   }, [toast]);
+
+  // Fetch leaves only when user navigates to MyLeaves
+  useEffect(() => {
+    if (fetchMyLeaves && user) {
+      getLeaves().then((data) => {
+        if (data?.length) updateLeaves((prev) => [...(data ?? prev)]);
+      }).catch(console.error);
+      setFetchMyLeaves(false);
+    }
+  }, [fetchMyLeaves, user]);
 
   // Persist nothing extra — useAppStore handles localStorage already
 
@@ -216,7 +227,7 @@ export default function App() {
       case 'MyProfile':
         return (
           <MyProfile
-            state={{ user, employees, leaves, records, profileLoading, profileData, profileError }}
+            state={{ user, employees, leaves, records }}
           />
         );
       default:
@@ -254,6 +265,9 @@ export default function App() {
                 setMobile(false);
                 if (label === 'My Profile' && user?.role === 'Employee') {
                   loadProfile({ setProfileLoading, setProfileData, setProfileError });
+                }
+                if (label === 'My Leaves') {
+                  setFetchMyLeaves(true);
                 }
               }}
             >
