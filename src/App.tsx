@@ -87,7 +87,7 @@ export default function App() {
     email: string;
     role: Role;
     department: string;
-    designation: string;
+    designation?: string;
   }) => {
     setUser(
       role === 'Admin'

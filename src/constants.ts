@@ -1,11 +1,11 @@
 import type { Employee, Leave, Role } from './types';
 
 export const seedEmployees: Employee[] = [
-  { id: 'STK001', name: 'Aarav Sharma', email: 'aarav@stackly.com', department: 'Engineering', title: 'Frontend Developer', status: 'Active' },
-  { id: 'STK002', name: 'Priya Reddy', email: 'priya@stackly.com', department: 'Human Resources', title: 'HR Executive', status: 'Active' },
-  { id: 'STK003', name: 'Rahul Kumar', email: 'rahul@stackly.com', department: 'Engineering', title: 'Backend Developer', status: 'Active' },
-  { id: 'STK004', name: 'Sneha Patel', email: 'sneha@stackly.com', department: 'Design', title: 'UI/UX Designer', status: 'On Leave' },
-  { id: 'STK005', name: 'Vikram Singh', email: 'vikram@stackly.com', department: 'Finance', title: 'Accountant', status: 'Active' },
+  { id: 'STK001', name: 'Aarav Sharma', email: 'aarav@stackly.com', department: 'Engineering', designation: 'Frontend Developer', status: 'Active' },
+  { id: 'STK002', name: 'Priya Reddy', email: 'priya@stackly.com', department: 'Human Resources', designation: 'HR Executive', status: 'Active' },
+  { id: 'STK003', name: 'Rahul Kumar', email: 'rahul@stackly.com', department: 'Engineering', designation: 'Backend Developer', status: 'Active' },
+  { id: 'STK004', name: 'Sneha Patel', email: 'sneha@stackly.com', department: 'Design', designation: 'UI/UX Designer', status: 'On Leave' },
+  { id: 'STK005', name: 'Vikram Singh', email: 'vikram@stackly.com', department: 'Finance', designation: 'Accountant', status: 'Active' },
 ];
 
 export const holidays = [
@@ -42,5 +42,5 @@ export const adminUser = {
   role: 'Admin' as Role,
   id: 'HR001',
   department: 'Human Resources',
-  title: 'HR Administrator',
+  designation: 'HR Administrator',
 };
