@@ -25,9 +25,9 @@ function getNav(user: any): NavItem[] {
       ['Dashboard', LayoutDashboard],
       ['Employees', Users],
       ['Attendance', Clock3],
-      ['Leave Requests', ClipboardList],
+      ['LeaveRequests', ClipboardList],
       ['Holidays', CalendarDays],
-      ['My Profile', UserRound],
+      ['MyProfile', UserRound],
     ] as NavItem[];
   }
   return [
